@@ -1,0 +1,1587 @@
+:root {
+  --font-family-var: "Roboto-Bold", Helvetica, sans-serif;
+  --border-var: 1px solid rgba(255, 0, 0, 0);
+  --padding-block-inline-var: 5px 5px;
+  --margin-top-left-bottom-right-var: 5px 5px 5px 5px;
+}
+
+@font-face {
+  font-family: var(--font-family-var);
+  src: local("Roboto/Roboto-Bold.woff2") url("Roboto/Roboto-Bold.woff2")
+    format("woff2");
+  font-weight: normal, bold;
+  font-style: normal;
+  font-display: swap;
+  font-variant: normal;
+}
+
+*,
+*::before,
+*::after {
+  font-family: var(--font-family-var);
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-var);
+  background-image: linear-gradient(
+    25.3deg,
+    rgb(0, 247, 255) 0%,
+    rgb(20, 10, 40) 40%,
+    rgb(119, 0, 255) 100%
+  );
+  overflow: hidden visible;
+  width: 100vw;
+  height: 135vh;
+  padding: 0;
+  margin: 0;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.tiwtch-chat-box-settings-title-container {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 620px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-chat-box-settings-h-one {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  overflow: hidden;
+  width: 600px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-align: center;
+  text-overflow: ellipsis;
+  font-size: 30px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-chat-box-settings-h-one::after {
+  content: "";
+  background-color: rgb(255, 255, 255);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  animation: underline-slide-in 1.5s cubic-bezier(0.445, 0.05, 0.55, 0.95)
+    forwards;
+  transition: animation 1.5s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+@keyframes underline-slide-in {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.twitch-chat-box-preview-container {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: 33%;
+  right: 38.5%;
+  transform: translate(50%, -50%);
+  width: 620px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-chat-box-preview-iframe {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  width: 600px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 5px 5px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-user-chat-window-embed-container {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: 34%;
+  right: 11%;
+  transform: translate(50%, -50%);
+  width: 420px;
+  height: 620px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-user-chat-embed {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 0px 0px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+}
+
+.twitch-chat-box-preivew-copy-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 61%;
+  right: 39.7%;
+  transform: translate(50%, -50%);
+  width: 670px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: row;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-preview-url-input-text-copy-container {
+  background: rgba(0, 0, 0, 0);
+  width: 525px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-preview-url-copy-text-input {
+  background: rgba(0, 0, 0, 0);
+  width: 500px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  justify-content: center;
+  border: none;
+  border-bottom: 2px solid rgb(255, 255, 255);
+  border-radius: 0px;
+  padding: 2.5px 2.5px;
+  margin: 5px 5px 5px 5px;
+  text-align: start;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: text;
+  transition: border-bottom 150ms linear;
+}
+
+.twitch-preview-url-copy-text-input:focus {
+  outline: none;
+  border-bottom: 2px solid rgb(0, 247, 255);
+}
+
+.twitch-preview-url-copy-btn-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 115px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-preview-url-copy-btn-input {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: 100px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-preview-url-copy-btn-input:hover {
+  cursor: pointer;
+}
+
+.twitch-preview-url-copy-btn-input:hover:active,
+.twitch-preview-url-copy-btn-input:active {
+  filter: brightness(80%);
+}
+
+.twitch-exlude-user-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 100%;
+  right: 53%;
+  transform: translate(50%, -50%);
+  width: 650px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 5px 5px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+}
+
+.twitch-exlude-user-text-container {
+  background: rgba(0, 0, 0, 0);
+  width: 300px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-user-text-h-one {
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+  width: 280px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 28px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-user-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 600px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-exlude-user-text-input-container {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 420px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-exlude-user-text-input {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  justify-content: center;
+  border: none;
+  border-bottom: 2px solid rgb(255, 255, 255);
+  border-radius: 0px;
+  padding: 2.5px 2.5px;
+  margin: 5px 5px 5px 5px;
+  text-align: start;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  transition: border-bottom 500ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  cursor: text;
+}
+
+.twitch-exlude-user-text-input:focus {
+  outline: none;
+  border-bottom: 2px solid rgb(0, 247, 255);
+}
+
+.twitch-exlude-user-text-input::placeholder {
+  text-align: center;
+  font-size: 16px;
+  color: rgba(128, 128, 128, 0);
+  text-shadow: none;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-user-placeholder-label {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: -1px;
+  left: 2px;
+  overflow: hidden;
+  width: 220px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  transition: all 300ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-user-text-input:focus + .twitch-exlude-user-placeholder-label,
+.twitch-exlude-user-text-input:not(:placeholder-shown)
+  + .twitch-exlude-user-placeholder-label {
+  top: -17px;
+  font-size: 12px;
+  color: rgb(128, 128, 128);
+}
+
+.twitch-exlude-user-insert-btn-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 120px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-exlude-user-insert-btn-input {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: 100px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-exlude-user-insert-btn-input:hover {
+  cursor: pointer;
+}
+
+.twitch-exlude-user-insert-btn-input:hover:active,
+.twitch-exlude-user-insert-btn-input:active {
+  filter: brightness(80%);
+}
+
+.twitch-exlude-user-insert-list-container {
+  background: rgba(0, 0, 0, 0);
+  width: 430px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-window-insert-list-container {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 200px;
+  overflow-x: hidden;
+  overflow-y: visible;
+  display: flex;
+  align-items: start;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 1.25px 1.25px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+}
+
+.twitch-insert-list-ul {
+  background: rgba(0, 0, 0, 0);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: start;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0);
+  padding: 0px 0px;
+  margin: 0px 0px 0px 0px;
+}
+
+.twitch-window-insert-list {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  flex-direction: row;
+  border: var(--border-var);
+  padding: 1px 1px;
+  margin: 2px 2px 2px 2px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+.twitch-window-insert-list::before {
+  content: "•";
+  width: 19.2px;
+  display: inline-block;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+}
+
+.twitch-insert-list-ul > .twitch-window-insert-list {
+  list-style: none;
+}
+
+.twitch-exlude-user-delection-btn-input {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  position: absolute;
+  right: 20px;
+  width: 75px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-exlude-user-delection-btn-input:hover {
+  cursor: pointer;
+}
+
+.twitch-exlude-user-delection-btn-input:hover:active,
+.twitch-exlude-user-delection-btn-input:active {
+  filter: brightness(80%);
+}
+
+.twitch-exlude-bot-user-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 100%;
+  right: 17.5%;
+  transform: translate(50%, -50%);
+  width: 650px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 5px 5px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+}
+
+.twitch-exlude-bot-user-text-container {
+  background: rgba(0, 0, 0, 0);
+  width: 250px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-bot-user-text-h-one {
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+  width: 230px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 25px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-bot-user-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 600px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-exlude-text-input-container {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 420px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-exlude-text-input {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  justify-content: center;
+  border: none;
+  border-bottom: 2px solid rgb(255, 255, 255);
+  border-radius: 0px;
+  padding: 2px 2px;
+  margin: 1px 1px 1px 1px;
+  text-align: start;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: text;
+}
+
+.twitch-exlude-text-input::placeholder {
+  text-align: center;
+  font-size: 16px;
+  color: rgba(128, 128, 128, 0);
+  text-shadow: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-text-input:focus {
+  outline: none;
+  border-bottom: 2px solid rgb(0, 247, 255);
+}
+
+.twitch-exlude-placeholder-label {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: -2px;
+  left: 0px;
+  overflow: hidden;
+  width: 250px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  transition: all 300ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-exlude-text-input:focus + .twitch-exlude-placeholder-label,
+.twitch-exlude-text-input:not(:placeholder-shown)
+  + .twitch-exlude-placeholder-label {
+  top: -17px;
+  font-size: 12px;
+  color: rgb(128, 128, 128);
+}
+
+.twitch-exlude-bot-user-insert-btn-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 120px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-exlude-bot-user-insert-btn-input {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: 100px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-exlude-bot-user-insert-btn-input:hover {
+  cursor: pointer;
+}
+
+.twitch-exlude-bot-user-insert-btn-input:hover:active,
+.twitch-exlude-bot-user-insert-btn-input:active {
+  filter: brightness(80%);
+}
+
+.twitch-exlude-insert-container {
+  background: rgba(0, 0, 0, 0);
+  width: 430px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-window-exlude-insert-list-container {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 1.25px 1.25px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+}
+
+.twitch-window-exlude-insert-list-ul {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  display: flex;
+  align-items: start;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0);
+  padding: 0px 0px;
+  margin: 0px 0px 0px 0px;
+}
+
+.twitch-window-exlude-insert-list {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: start;
+  flex-direction: row;
+  border: var(--border-var);
+  padding: 1px 1px;
+  margin: 2px 2px 2px 2px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+.twitch-window-exlude-insert-list::before {
+  content: "•";
+  width: 19.2px;
+  display: inline-block;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+}
+
+.twitch-window-exlude-insert-list-ul > .twitch-window-exlude-insert-list {
+  list-style: none;
+}
+
+.twitch-window-exlude-insert-delection-btn-input {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  position: absolute;
+  right: 20px;
+  width: 75px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-window-exlude-insert-delection-btn-input:hover {
+  cursor: pointer;
+}
+
+.twitch-window-exlude-insert-delection-btn-input:hover:active,
+.twitch-window-exlude-insert-delection-btn-input:active {
+  filter: brightness(80%);
+}
+
+.chat-msg-on-duration-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 100%;
+  left: 15%;
+  transform: translate(-50%, -50%);
+  width: 450px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 5px 5px;
+  margin: 2.5px 2.5px 2.5px 2.5px;
+}
+
+.twitch-msg-on-duration-text-container {
+  background: rgba(0, 0, 0, 0);
+  width: 240px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-msg-on-duration-text-h-one {
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+  width: 220px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 25px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.chat-msg-on-duration-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 250px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-msg-duration-number-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 220px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-msg-duration-number-input {
+  background: rgba(0, 0, 0, 0);
+  position: relative;
+  width: 200px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+}
+
+.twitch-msg-duration-number-input[type="number"]::-webkit-inner-spin-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  margin: 0;
+}
+
+.twitch-msg-duration-selection-container {
+  background: rgba(0, 0, 0, 0);
+  width: 220px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-chat-msg-duration-selection-container {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: 200px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  cursor: default;
+}
+
+.twitch-chat-msg-duration-selection-container:hover {
+  cursor: pointer;
+}
+
+.twitch-chat-msg-duration-selection-container:hover:active,
+.twitch-chat-msg-duration-selection-container:active {
+  filter: brightness(80%);
+}
+
+.chat-msg-duration-text-span,
+.selection-symbols-span {
+  background: rgba(0, 0, 0, 0);
+  width: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: 0px 0px;
+  margin: 0px 0px 0px 0px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-msg-duration-insert-btn-input-container {
+  background: rgba(0, 0, 0, 0);
+  width: 120px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-msg-duration-insert-btn-input {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: 100px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  justify-content: center;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  padding: 2.5px 2.5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-align: center;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-msg-duration-insert-btn-input:hover {
+  cursor: pointer;
+}
+
+.twitch-msg-duration-insert-btn-input:hover:active,
+.twitch-msg-duration-insert-btn-input:active {
+  filter: brightness(80%);
+}
+
+.twitch-msg-duration-insert-result-text-container {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-msg-duration-text-p {
+  background: rgba(0, 0, 0, 0);
+  width: 350px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  text-align: center;
+  font-size: 20px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.twitch-msg-duration-insert-result-text-span {
+  background: rgba(0, 0, 0, 0);
+  width: 300px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  text-align: center;
+  font-size: 20px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.main-advertising-container {
+  background: rgba(0, 0, 0, 0);
+  position: absolute;
+  top: 30%;
+  left: 15%;
+  transform: translate(-50%, -50%) scale(0.85);
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.homepage-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.homepage-link {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 5px 5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-decoration: none;
+  cursor: default;
+}
+
+.homepage-link:hover {
+  cursor: pointer;
+}
+
+.homepage-link:hover:active,
+.homepage-link:active {
+  filter: brightness(80%);
+}
+
+.homepage-img {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 200px;
+  aspect-ratio: auto 1 / 1;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  border-radius: 15px;
+  padding: 0px 0px;
+  margin: 3.75px 3.75px 3.75px 3.75px;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.homepage-img[alt="Shiml_der_Gamer47 Homepage"] {
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0px;
+  color: rgba(0, 0, 0, 0);
+  text-shadow: none;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.sdg47-homepage-h-one {
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+  width: 400px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 25px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.twitch-channel-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+}
+
+.twitch-channel-link {
+  background: rgba(0, 0, 0, 0);
+  filter: brightness(100%);
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 10px;
+  padding: 5px 5px;
+  margin: 1.25px 1.25px 1.25px 1.25px;
+  text-decoration: none;
+  cursor: default;
+}
+
+.twitch-channel-link:hover {
+  cursor: pointer;
+}
+
+.twitch-channel-link:hover:active,
+.twitch-channel-link:active {
+  filter: brightness(80%);
+}
+
+.twitch-channel-img {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 200px;
+  aspect-ratio: auto 1 / 1;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  border-radius: 15px;
+  padding: 0px 0px;
+  margin: 3.75px 3.75px 3.75px 3.75px;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.sdg47-twitch-channel-h-one {
+  background: rgba(0, 0, 0, 0);
+  width: 400px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  text-align: center;
+  font-size: 25px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.main-time-date-container {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  top: 25%;
+  left: 35%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 15px;
+  padding: 7.5px 7.5px;
+  margin: 3.75px 3.75px 3.75px 3.75px;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.time-text-container {
+  background: rgba(0, 0, 0, 0);
+  width: 320px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.time-text-span {
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+  width: 300px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 30px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.date-text-container {
+  background: rgba(0, 0, 0, 0);
+  width: 320px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.date-text-span {
+  background: rgba(0, 0, 0, 0);
+  overflow: hidden;
+  width: 300px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+  border: var(--border-var);
+  padding: var(--padding-block-inline-var);
+  margin: var(--margin-top-left-bottom-right-var);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 25px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}

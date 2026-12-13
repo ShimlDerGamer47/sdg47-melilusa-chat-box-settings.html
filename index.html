@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Melilusa - Twitch Chat Box Overlay Einstellungen</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://static-cdn.jtvnw.net/jtv_user_pictures/f6a99cdc-55af-404a-940b-dbc09a785f4c-profile_image-300x300.png"
+    />
+    <link
+      rel="stylesheet"
+      href="melilusa-twitch-chat-box-settings-overlay.css"
+    />
+    <style></style>
+    <script async src="https://player.twitch.tv/js/embed/v1.js"></script>
+    <script defer src="melilusa-twitch-chat-box-settings-overlay.js"></script>
+  </head>
+  <body>
+    <div
+      id="twitchChatBoxSettingsTitleContainerId"
+      class="tiwtch-chat-box-settings-title-container"
+    >
+      <h1
+        id="twitchChatboxSettingsHOneId"
+        class="twitch-chat-box-settings-h-one"
+      >
+        Melilusa - Twitch Chat Box Einstellungen
+      </h1>
+    </div>
+    <div
+      id="twitchChatboxPreviewContainerId"
+      class="twitch-chat-box-preview-container"
+    >
+      <iframe
+        width="1920"
+        height="1080"
+        id="twitchChatboxPreviewIframeId"
+        src="https://shimldergamer47.github.io/sdg47-melilusa-chat-box-widget.html/"
+        frameborder="0"
+        class="twitch-chat-box-preview-iframe"
+        loading="eager"
+      ></iframe>
+    </div>
+    <div
+      id="twitchUserChatWindowEmbedContainerId"
+      class="twitch-user-chat-window-embed-container"
+    >
+      <div id="twitchUserChatEmbedId" class="twitch-user-chat-embed"></div>
+    </div>
+    <div
+      id="twitchChatboxPreivewCopyContainerId"
+      class="twitch-chat-box-preivew-copy-container"
+    >
+      <div
+        id="twitchPreviewUrlInputTextCopyContainerId"
+        class="twitch-preview-url-input-text-copy-container"
+      >
+        <input
+          type="text"
+          id="twitchPreviewUrlCopyTextInputId"
+          value=""
+          class="twitch-preview-url-copy-text-input"
+        />
+      </div>
+      <div
+        id="twitchPreviewUrlCopyBtnInputContainerId"
+        class="twitch-preview-url-copy-btn-input-container"
+      >
+        <input
+          type="button"
+          id="twitchPreviewUrlCopyBtnInputId"
+          value="Kopieren"
+          class="twitch-preview-url-copy-btn-input"
+          title="Kopieren"
+        />
+      </div>
+    </div>
+    <div id="twitchExludeUserContainerId" class="twitch-exlude-user-container">
+      <div
+        id="twitchExludeUserTextContainerId"
+        class="twitch-exlude-user-text-container"
+      >
+        <h1
+          id="twitchExludeUserTextHOneId"
+          class="twitch-exlude-user-text-h-one"
+        >
+          Twitch Chat User<br />
+          ausschliesen im<br />
+          Chat Box Overlay
+        </h1>
+      </div>
+      <div
+        id="twitchExludeUserInputContainerId"
+        class="twitch-exlude-user-input-container"
+      >
+        <div
+          id="twitchExludeUserTextInputContainerId"
+          class="twitch-exlude-user-text-input-container"
+        >
+          <input
+            type="text"
+            id="twitchExludeUserTextInputId"
+            class="twitch-exlude-user-text-input"
+            placeholder="Twitch User Namen eingeben"
+          />
+          <label
+            for="twitchExludeUserTextInputId"
+            id="twitchExludeUserPlaceholderLabelId"
+            class="twitch-exlude-user-placeholder-label"
+          >
+            Twitch User Namen eingeben
+          </label>
+        </div>
+        <div
+          id="twitchExludeUserInsertBtnInputContainerId"
+          class="twitch-exlude-user-insert-btn-input-container"
+        >
+          <input
+            type="button"
+            id="twitchExludeUserInsertBtnInputId"
+            value="Einfügen"
+            title="Einfügen"
+            class="twitch-exlude-user-insert-btn-input"
+          />
+        </div>
+      </div>
+      <div
+        id="twitchExludeUserInsertListContainerId"
+        class="twitch-exlude-user-insert-list-container"
+      >
+        <div
+          id="twitchWindowInsertListContainerId"
+          class="twitch-window-insert-list-container"
+        >
+          <ul id="twitchInsertListUlId" class="twitch-insert-list-ul">
+            <li class="twitch-window-insert-list">
+              Text 1
+              <input
+                type="button"
+                value="Löschen"
+                title="Löschen"
+                class="twitch-exlude-user-delection-btn-input"
+              />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div
+      id="twitchExludeBotUserContainerId"
+      class="twitch-exlude-bot-user-container"
+    >
+      <div
+        id="twitchExludeBotUserTextContainerId"
+        class="twitch-exlude-bot-user-text-container"
+      >
+        <h1
+          id="twitchExludeBotUserTextHOneId"
+          class="twitch-exlude-bot-user-text-h-one"
+        >
+          Twitch Bot User<br />
+          ausschliesen im<br />
+          Chat Box Overlay
+        </h1>
+      </div>
+      <div
+        id="twitchExludeBotUserInputContainerId"
+        class="twitch-exlude-bot-user-input-container"
+      >
+        <div
+          id="twitchExludeTextInputContainerId"
+          class="twitch-exlude-text-input-container"
+        >
+          <input
+            type="text"
+            id="twitchExludeTextInputId"
+            class="twitch-exlude-text-input"
+            placeholder="Twitch User Bot Namen eingeben"
+          />
+          <label
+            for="twitchExludeTextInputId"
+            id="twitchExludePlaceholderLabelId"
+            class="twitch-exlude-placeholder-label"
+          >
+            Twitch User Bot Namen eingeben
+          </label>
+        </div>
+        <div
+          id="twitchExludeBotUserInsertBtnInputContainerId"
+          class="twitch-exlude-bot-user-insert-btn-input-container"
+        >
+          <input
+            type="button"
+            id="twitchExludeBotUserInsertBtnInputId"
+            value="Einfügen"
+            title="Einfügen"
+            class="twitch-exlude-bot-user-insert-btn-input"
+          />
+        </div>
+      </div>
+      <div
+        id="twitchExludeInsertContainerId"
+        class="twitch-exlude-insert-container"
+      >
+        <div
+          id="twitchWindowExludeInsertListContainerId"
+          class="twitch-window-exlude-insert-list-container"
+        >
+          <ul
+            id="twitchWindowExludeInsertListUlId"
+            class="twitch-window-exlude-insert-list-ul"
+          >
+            <li class="twitch-window-exlude-insert-list">
+              Text 1
+              <input
+                type="button"
+                value="Löschen"
+                title="Löschen"
+                class="twitch-window-exlude-insert-delection-btn-input"
+              />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div
+      id="chatMsgOnDurationContainerId"
+      class="chat-msg-on-duration-container"
+    >
+      <div
+        id="twitchMsgOnDurationTextContainerId"
+        class="twitch-msg-on-duration-text-container"
+      >
+        <h1
+          id="twitchMsgOnDurationTextHOneId"
+          class="twitch-msg-on-duration-text-h-one"
+        >
+          Twitch Chat Box<br />
+          Anzeige dauer
+        </h1>
+      </div>
+      <div
+        id="chatMsgOnDurationInputContainerId"
+        class="chat-msg-on-duration-input-container"
+      >
+        <div
+          id="twitchMsgDurationNumberInputContainerId"
+          class="twitch-msg-duration-number-input-container"
+        >
+          <input
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="100"
+            step="1"
+            id="twitchMsgDurationNumberInputId"
+            class="twitch-msg-duration-number-input"
+            placeholder="Gib die Zahl ein"
+          />
+        </div>
+        <div
+          id="twitchMsgDurationSelectionContainerId"
+          class="twitch-msg-duration-selection-container"
+        >
+          <div
+            id="twitchChatMsgDurationSelectionContainerId"
+            class="twitch-chat-msg-duration-selection-container"
+          >
+            <span
+              id="chatMsgDurationTextSpanId"
+              class="chat-msg-duration-text-span"
+            >
+              Minuten
+            </span>
+            <span id="selectionSymbolsSpanId" class="selection-symbols-span">
+              ▼
+            </span>
+          </div>
+        </div>
+        <div
+          id="twitchMsgDurationInsertBtnInputContainerId"
+          class="twitch-msg-duration-insert-btn-input-container"
+        >
+          <input
+            type="button"
+            id="twitchMsgDurationInsertBtnInputId"
+            value="Einfügen"
+            title="Einfügen"
+            class="twitch-msg-duration-insert-btn-input"
+          />
+        </div>
+      </div>
+      <div
+        id="twitchMsgDurationInsertResultTextContainerId"
+        class="twitch-msg-duration-insert-result-text-container"
+      >
+        <p id="twitchMsgDurationTextPId" class="twitch-msg-duration-text-p">
+          Die Angegebene Zeit Minuten wird<br />
+          die Dauer der Chat Nachrichten<br />
+          in der Twitch Chat box angezeigt!
+        </p>
+        <span
+          id="twitchMsgDurationInsertResultTextSpanId"
+          class="twitch-msg-duration-insert-result-text-span"
+        >
+          X Minuten
+        </span>
+      </div>
+    </div>
+    <div id="mainAdvertisingContainerId" class="main-advertising-container">
+      <div id="homepageContainerId" class="homepage-container">
+        <a
+          href="https://shimldergamer47.github.io/shiml_der_gamer47-homepage.html/"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="homepageLinkId"
+          class="homepage-link"
+        >
+          <img
+            width="1920"
+            height="1080"
+            id="homepageImgId"
+            src="IMG Ordner/Banner & Logo Overley 1.1.jpg"
+            alt="Shiml_der_Gamer47 Homepage"
+            class="homepage-img"
+            loading="eager"
+          />
+          <h1 id="sdg47HomepageHOneId" class="sdg47-homepage-h-one">
+            Shiml_der_Gamer47 Homepage
+          </h1>
+        </a>
+      </div>
+      <div id="twitchChannelContainerId" class="twitch-channel-container">
+        <a
+          href="https://www.twitch.tv/shiml_der_gamer47"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="twitchChannelLinkId"
+          class="twitch-channel-link"
+        >
+          <img
+            width="1920"
+            height="1080"
+            id="twitchChannelImgId"
+            src="IMG Ordner/Twitch Banner 1,1.png"
+            alt="Twitch Channel von Shiml_der_Gamer47"
+            class="twitch-channel-img"
+            loading="eager"
+          />
+          <h1 id="sdg47TwitchChannelHOneId" class="sdg47-twitch-channel-h-one">
+            Twitch Channel
+          </h1>
+        </a>
+      </div>
+    </div>
+    <div id="mainTimeDateContainerId" class="main-time-date-container">
+      <div id="timeTextContainerId" class="time-text-container">
+        <span id="timeTextSpanId" class="time-text-span">00:00</span>
+      </div>
+      <div id="dateTextContainerId" class="date-text-container">
+        <span id="dateTextSpanId" class="date-text-span">00.00.0000</span>
+      </div>
+    </div>
+  </body>
+</html>
